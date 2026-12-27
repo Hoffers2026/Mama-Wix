@@ -50,9 +50,10 @@ for dev in ('desktop', 'mobile'):
                     a['href'] = f'mailto:{EMAIL}?subject={quote(MAIL_SUBJECT[lang])}'
                     for x in ('target', 'rel'): a.attrs.pop(x, None)
                 elif h.startswith('mailto:'): a['href'] = 'mailto:' + EMAIL
-                elif h == '/' and a.get_text(strip=True) == ('Wie ben ik?', 'About me')[i]: a['href'] = PAGES[0][1][lang] + '#comp-kyou6mhd'
+                elif h == '/' and a.get_text(strip=True) == ('Wie ben ik?', 'About me')[i]: a['href'] = PAGES[0][1][lang] + '#comp-ktvzeg62'
                 elif h.startswith('/'):
                     p, _, frag = h.partition('#')
+                    if frag == 'comp-kyou6mhd': frag = 'comp-ktvzeg62'  # the original marker sits below the bio on phones
                     for q in PAGES:
                         if p.strip('/') == ('' if q[0] == 'index' else q[0]): a['href'] = q[1][lang] + ('#' + frag if frag else '')
             # menu widths follow the text (Wix did this with a script)
