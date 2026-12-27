@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "header", "key": "user-agent", "value": ".*(iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini).*" }], "destination": "/mobile" },
+    { "source": "/:page(transformational|copy-of-transformational-3)", "has": [{ "type": "header", "key": "user-agent", "value": ".*(iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|Opera Mini).*" }], "destination": "/mobile/:page" },
+    { "source": "/", "destination": "/desktop" },
+    { "source": "/:page(transformational|copy-of-transformational-3)", "destination": "/desktop/:page" }
+  ],
+  "headers": [
+    { "source": "/assets/(img|fonts|video)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(|transformational|copy-of-transformational-3)", "headers": [{ "key": "Vary", "value": "User-Agent" }] }
+  ]
+}
