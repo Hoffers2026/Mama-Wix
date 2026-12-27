@@ -1,2 +1,15 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Language switch */
+#SITE_HEADER .lang{position:absolute;z-index:5;top:8px;left:calc(max(50%,490px) + 601px);transform:translateX(-100%);display:flex;gap:14px;white-space:nowrap;font:400 14px/20px enriqueta,serif}
+#SITE_HEADER .lang a{color:#2f2e2e;text-decoration:none;padding:2px}
+#SITE_HEADER .lang a:hover,#SITE_HEADER .lang a:focus-visible{text-decoration:underline}
+#SITE_HEADER .lang a[aria-current]{color:#b8485f;font-weight:700}
+.device-mobile-optimized #SITE_HEADER .lang{top:auto;bottom:22px;left:auto;right:16px;transform:none;gap:10px}
+.device-mobile-optimized #SITE_HEADER .lang a{padding:8px 2px}
+
+/* Phone layout: the original had a 585px empty block and pulled the next section over a card */
+.device-mobile-optimized [data-mesh-id="comp-lx92x9id6inlineContent-gridContainer"]{min-height:40px!important}
+.device-mobile-optimized [data-mesh-id="comp-lx92x9id7inlineContent-gridContainer"]{min-height:0!important}
+.device-mobile-optimized #comp-lx92x9id7{margin-bottom:0!important}

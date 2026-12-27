@@ -1,20 +1,26 @@
 # Mama-Wix
 
-Static copy of https://annesimonehoffman.wixsite.com/nederlands, hosted on Vercel.
-There is no build step: Vercel serves the `public/` folder.
+Website of Innerlijke Kracht Coaching (Anne Simone Hoffman-Felix), hosted on Vercel at https://mama-wix.vercel.app.
+Based on the Wix site https://annesimonehoffman.wixsite.com/nederlands.
+
+| Dutch | English |
+| --- | --- |
+| `/` | `/en` |
+| `/autisme` | `/en/autism` |
+| `/inzichten` | `/en/insights` |
+
+## Changing text, the email address or page titles
+
+1. Edit `tools/content.py`. It holds every text in Dutch and English, and `EMAIL` and `SITE` at the top.
+2. Run `pip install beautifulsoup4 fonttools brotli && python3 tools/build.py`.
+3. Commit and push. Vercel puts it live automatically.
+
+Do not edit `public/desktop` or `public/mobile` by hand: the build overwrites them.
 
 | Path | What it is |
 | --- | --- |
-| `public/desktop/` | The three pages as shown on computers and tablets |
-| `public/mobile/` | The same pages as shown on phones |
-| `public/assets/` | Images, video, fonts, `site.js` (menu, fade-ins) and `site.css` |
-| `vercel.json` | Sends phones to `mobile/` and everything else to `desktop/` |
-
-A text change has to be made in both the `desktop` and the `mobile` file.
-
-Pages: `/`, `/transformational`, `/copy-of-transformational-3`
-
-The pages carry a `noindex` tag, like the original, so search engines skip them.
-Remove `<meta content="noindex" name="robots"/>` from the six HTML files to change that.
+| `tools/base/` | Page designs taken from Wix, for computers and phones |
+| `public/desktop/`, `public/mobile/` | Built pages. `vercel.json` sends phones to `mobile/` |
+| `public/assets/` | Images, video, fonts, `site.js` and `site.css` |
 
 Fonts: Encode Sans, Enriqueta, Nunito Sans and Libre Franklin (all SIL Open Font License).
